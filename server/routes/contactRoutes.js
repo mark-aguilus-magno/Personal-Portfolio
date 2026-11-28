@@ -69,7 +69,7 @@ router.post('/', async (req, res) => {
         // Email content
         const mailOptions = {
             sender: {
-                name: 'Mark Aguilus Magno',
+                name: cleanName,
                 email: process.env.EMAIL_USER
             },
 

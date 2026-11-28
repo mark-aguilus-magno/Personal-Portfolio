@@ -41,10 +41,7 @@ function Contact() {
         });
 
         try {
-            const response = await axios.post(
-                'http://localhost:3000/api/contact',
-                formData
-            );
+            const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/contact`, formData)
 
             setStatus({
                 type: 'success',

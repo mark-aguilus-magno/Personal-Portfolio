@@ -1,18 +1,7 @@
 const express = require('express');
-const nodemailer = require('nodemailer');
+const axios = require('axios');
 
 const router = express.Router();
-
-// Configure Gmail SMTP
-const transporter = nodemailer.createTransport({
-    host: 'smtp.gmail.com',
-    port: 465,
-    secure: true,
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-    }
-});
 
 function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, (character) => {
@@ -79,15 +68,25 @@ router.post('/', async (req, res) => {
 
         // Email content
         const mailOptions = {
-            from: `"Portfolio Contact Form" <${process.env.EMAIL_USER}>`,
-            to: process.env.EMAIL_USER,
+            sender: {
+                name: 'Mark Aguilus Magno',
+                email: process.env.EMAIL_USER
+            },
+
+            to: [
+                {
+                    email: process.env.EMAIL_USER
+                }
+            ],
+
             replyTo: {
                 name: cleanName,
-                address: cleanEmail
+                email: cleanEmail
             },
+
             subject: `New Portfolio Inquiry: ${cleanSubject}`,
 
-            text: `
+            textContent: `
         NEW PORTFOLIO INQUIRY
 
         Name: ${cleanName}
@@ -100,7 +99,7 @@ router.post('/', async (req, res) => {
         Sent through your portfolio website.
             `,
 
-            html: `
+            htmlContent: `
             <div style="
                 font-family: Arial, sans-serif;
                 background-color: #F4F7FA;
@@ -276,8 +275,20 @@ router.post('/', async (req, res) => {
             `
         };
 
-        // Send email
-        await transporter.sendMail(mailOptions);
+        // Send email using Brevo API
+        const response = await axios.post(
+            'https://api.brevo.com/v3/smtp/email',
+            mailOptions,
+            {
+                headers: {
+                    'accept': 'application/json',
+                    'api-key': process.env.BREVO_API_KEY,
+                    'content-type': 'application/json'
+                }
+            }
+        );
+
+        console.log('Brevo email sent:', response.data.messageId);
 
         return res.status(200).json({
             status: 'success',
@@ -285,7 +296,10 @@ router.post('/', async (req, res) => {
         });
 
     } catch (error) {
-        console.error('Contact form error:', error.message);
+        console.error(
+            'Brevo API error:',
+            error.response?.data || error.message
+        );
 
         return res.status(500).json({
             status: 'error',

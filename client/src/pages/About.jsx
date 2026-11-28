@@ -58,7 +58,7 @@ function About() {
 
                         <div className="journey-image">
                             <img
-                                src="../public/images/demo.jpg"
+                                src="/images/demo.jpg"
                                 alt="My web development learning journey"
                             />
                         </div>

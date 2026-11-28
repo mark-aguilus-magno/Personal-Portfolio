@@ -10,6 +10,9 @@ import {
     Database,
     Settings
 } from 'lucide-react';
+import openRouterIcon from '../assets/icons/openrouter-ai.svg';
+import ollamaIcon from '../assets/icons/ollama-icon.svg';
+import elementorIcon from '../assets/icons/elementor.svg';
 import './Services.css';
 import usePageTitle from '../usePageTitle';
 
@@ -39,7 +42,7 @@ function Services() {
                         practical digital solutions that help bring your
                         ideas and business goals to life.
                     </p>
-                    
+
                 </div>
             </section>
 
@@ -259,12 +262,12 @@ function Services() {
                                 </span>
 
                                 <span className="custom-tech">
-                                    <img src="../src/assets/icons/openrouter-ai.svg" alt="OpenRouter" />
+                                    <img src={openRouterIcon} alt="OpenRouter" />
                                     OpenRouter AI
                                 </span>
-                                
+
                                 <span className="custom-tech">
-                                    <img src="../src/assets/icons/ollama-icon.svg" alt="Ollama" />
+                                    <img src={ollamaIcon} alt="Ollama" />
                                     Ollama
                                 </span>
                             </div>
@@ -292,7 +295,11 @@ function Services() {
                                 </span>
 
                                 <span className="custom-tech">
-                                    <img className='elementor' src="../src/assets/icons/elementor.svg" alt="Ollama" />
+                                    <img
+                                        className="elementor"
+                                        src={elementorIcon}
+                                        alt="Elementor"
+                                    />
                                     Elementor
                                 </span>
                                 

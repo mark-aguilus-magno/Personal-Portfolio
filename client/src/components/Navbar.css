@@ -1,0 +1,182 @@
+
+/* ========================================
+   NAVBAR
+======================================== */
+
+.navbar {
+    width: 100%;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    width: min(100%, 1440px);
+    margin-inline: auto;
+    padding: 16px clamp(16px, 3vw, 35px);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: clamp(15px, 2vw, 30px);
+}
+
+/* ========================================
+   LOGO
+======================================== */
+
+.navbar-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    flex-shrink: 0;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.navbar-logo h2 {
+    font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.navbar-logo span {
+    font-size: clamp(0.75rem, 1vw, 1rem);
+    font-weight: 400;
+    color: var(--accent-light);
+    letter-spacing: 1px;
+    margin-top: 7px;
+}
+
+/* ========================================
+   NAVIGATION LINKS
+======================================== */
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(14px, 2.2vw, 30px);
+}
+
+.navbar-links a {
+    color: var(--text-secondary);
+    font-size: clamp(0.85rem, 1vw, 0.95rem);
+    font-weight: 500;
+    white-space: nowrap;
+
+    transition: color 0.3s ease;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+    color: var(--accent-light);
+}
+
+/* ========================================
+   MENU TOGGLE
+======================================== */
+
+.menu-toggle {
+    display: none;
+
+    background: none;
+    border: none;
+
+    color: var(--text-primary);
+    font-size: 1.8rem;
+
+    padding: 5px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* ========================================
+   COMPACT NAVIGATION
+   Switch when the available width is limited
+======================================== */
+
+@media (max-width: 900px) {
+
+    .navbar-container {
+        padding: 15px clamp(16px, 4vw, 25px);
+    }
+
+    .menu-toggle {
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .navbar-links {
+        display: none;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+        max-height: calc(100vh - 75px);
+        overflow-y: auto;
+
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0;
+
+        padding: 10px clamp(16px, 4vw, 25px) 15px;
+
+        background-color: var(--bg-secondary);
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .navbar-links.open {
+        display: flex;
+    }
+
+    .navbar-links a {
+        width: 100%;
+        padding: 14px 0;
+        font-size: 1rem;
+
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar-links a:last-child {
+        border-bottom: none;
+    }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+
+    .navbar-container {
+        padding: 13px 16px;
+        gap: 10px;
+    }
+
+    .navbar-logo h2 {
+        font-size: clamp(1.5rem, 6vw, 1.8rem);
+    }
+
+    .navbar-logo span {
+        font-size: clamp(0.68rem, 3vw, 0.8rem);
+        letter-spacing: 0.5px;
+        margin-top: 5px;
+    }
+
+    .menu-toggle {
+        font-size: 1.6rem;
+    }
+
+    .navbar-links {
+        padding-inline: 16px;
+    }
+}

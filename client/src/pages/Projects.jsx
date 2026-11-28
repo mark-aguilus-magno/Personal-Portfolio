@@ -6,6 +6,9 @@ import ProjectModal from '../components/ProjectModal';
 import spendrHomepage from '../assets/projects/spendr/login.png';
 import abieraHomepage from '../assets/projects/abiera-acupuncture/homepage.png'
 import clubConnectHomepage from '../assets/projects/club-connect/student-portal.png'
+import spendrDemo from '../assets/projects/spendr/Spendr-demo.mp4';
+import clubconnectAdminDemo from '../assets/projects/club-connect/ClubConnect_Admin-demo.mp4';
+import clubconnectStudentDemo from '../assets/projects/club-connect/ClubConnect_Student-demo.mp4';
 import usePageTitle from '../usePageTitle';
 
 function Projects() {
@@ -31,7 +34,9 @@ function Projects() {
                 'Ollama AI',
                 'OpenRouter AI'
             ],
-            video: null,
+            status: 'Deployed',
+            deployedDate: 'October 30, 2026',
+            video: spendrDemo,
             screenshots: [
                 { title: 'Dashboard', image: null },
                 { title: 'Transactions', image: null },
@@ -56,7 +61,12 @@ function Projects() {
                 'Ollama AI',
                 'OpenRouter AI'
             ],
-            video: null,
+            status: 'Deployed',
+            deployedDate: 'October 30, 2026',
+            video: {
+                clubconnectAdminDemo,
+                clubconnectStudentDemo,
+            },
             screenshots: [
                 { title: 'Student Portal Dashboard', image: null },
                 { title: 'Club Directory', image: null },
@@ -86,6 +96,8 @@ function Projects() {
                 'CSS',
                 'JavaScript'
             ],
+            status: 'In Progress',
+            deployedDate: null,
             video: null,
             screenshots: [
                 { title: 'Homepage', image: null },

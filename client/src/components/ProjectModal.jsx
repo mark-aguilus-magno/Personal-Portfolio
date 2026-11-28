@@ -6,6 +6,7 @@ function ProjectModal({ project, onClose }) {
 
     const [previewMode, setPreviewMode] = useState('video');
     const [currentSlide, setCurrentSlide] = useState(0);
+    const [clubConnectVideoMode, setClubConnectVideoMode] = useState('clubconnectStudentDemo');
 
     const screenshots = project.screenshots || [];
 
@@ -89,10 +90,67 @@ function ProjectModal({ project, onClose }) {
 
                     {previewMode === 'video' ? (
 
-                        <div className="video-placeholder">
-                            <div className="placeholder-icon">▶</div>
-                            <p>Video Demonstration</p>
-                            <span>Your project recording will appear here.</span>
+                        <div className="video-preview">
+
+                            {project.id === 2 ? (
+
+                                <div className="clubconnect-video-container">
+
+                                    {/* PORTAL VIDEO SWITCHER */}
+                                    <div className="portal-video-switcher">
+
+                                        <button
+                                            className={clubConnectVideoMode === 'clubconnectStudentDemo' ? 'active' : ''}
+                                            onClick={() => setClubConnectVideoMode('clubconnectStudentDemo')}
+                                        >
+                                            Student Portal
+                                        </button>
+
+                                        <button
+                                            className={clubConnectVideoMode === 'clubconnectAdminDemo' ? 'active' : ''}
+                                            onClick={() => setClubConnectVideoMode('clubconnectAdminDemo')}
+                                        >
+                                            Admin Portal
+                                        </button>
+
+                                    </div>
+
+                                    {/* SELECTED PORTAL VIDEO */}
+                                    <video
+                                        key={clubConnectVideoMode}
+                                        className="project-demo-video"
+                                        src={project.video?.[clubConnectVideoMode]}
+                                        controls
+                                        playsInline
+                                        preload="metadata"
+                                    >
+                                        Your browser does not support video playback.
+                                    </video>
+
+                                </div>
+
+                            ) : (
+
+                                project.video ? (
+                                    <video
+                                        className="project-demo-video"
+                                        src={project.video}
+                                        controls
+                                        playsInline
+                                        preload="metadata"
+                                    >
+                                        Your browser does not support video playback.
+                                    </video>
+                                ) : (
+                                    <div className="video-placeholder">
+                                        <div className="placeholder-icon">▶</div>
+                                        <p>Video Demonstration</p>
+                                        <span>Demo video is not available yet.</span>
+                                    </div>
+                                )
+
+                            )}
+
                         </div>
 
                     ) : (
@@ -140,6 +198,22 @@ function ProjectModal({ project, onClose }) {
                 <div className="modal-project-information">
 
                     <h3>{project.subtitle}</h3>
+
+                    <div className="project-status-container">
+
+                        <span className={`project-status ${
+                            project.status === 'Deployed' ? 'deployed' : 'in-progress'
+                        }`}>
+                            {project.status}
+                        </span>
+
+                        {project.status === 'Deployed' && project.deployedDate && (
+                            <span className="project-deployed-date">
+                                on {project.deployedDate}
+                            </span>
+                        )}
+
+                    </div>
 
                     <p>{project.description}</p>
 
